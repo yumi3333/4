@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据可视化交互平台</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+</head>
+<body>
+    <!-- 主题切换控制 -->
+    <div class="theme-controls">
+        <button class="theme-btn" data-theme="star-blue" style="background: linear-gradient(135deg, #18B7F6, #666BCE);">主题一</button>
+        <button class="theme-btn" data-theme="gold-glitter" style="background: linear-gradient(135deg, #FFD64F, #FFE46B);">主题二</button>
+        <button class="theme-btn" data-theme="pink-white" style="background: linear-gradient(135deg, #ff69b4, #ffb6c1);">主题三</button>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 标题区域 -->
+        <header class="header">
+            <h1 class="title sparkle">数据可视化交互平台</h1>
+            <p class="subtitle">探索数据的魅力与价值</p>
+        </header>
+
+        <!-- 数据卡片网格 -->
+        <div class="cards-grid">
+            <!-- 图书采购数据卡片 -->
+            <div class="card" data-card="book-purchase">
+                <div class="card-header">
+                    <h3>📚 图书采购分析</h3>
+                    <span class="card-badge">动态对比</span>
+                </div>
+                <div class="card-content">
+                    <canvas id="bookChart" width="400" height="300"></canvas>
+                </div>
+                <div class="card-footer">
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">地区1总量</span>
+                            <span class="stat-value" id="region1-total">9,200</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">地区2总量</span>
+                            <span class="stat-value" id="region2-total">7,390</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 汇率走势卡片 -->
+            <div class="card" data-card="exchange-rate">
+                <div class="card-header">
+                    <h3>💱 汇率走势</h3>
+                    <span class="card-badge">趋势分析</span>
+                </div>
+                <div class="card-content">
+                    <canvas id="rateChart" width="400" height="300"></canvas>
+                </div>
+                <div class="card-footer">
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">最大波动</span>
+                            <span class="stat-value">0.15</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">平均汇率</span>
+                            <span class="stat-value">6.88</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 销售数据卡片 -->
+            <div class="card" data-card="sales-data">
+                <div class="card-header">
+                    <h3>📊 销售数据</h3>
+                    <span class="card-badge">月度对比</span>
+                </div>
+                <div class="card-content">
+                    <canvas id="salesChart" width="400" height="300"></canvas>
+                </div>
+                <div class="card-footer">
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">增长趋势</span>
+                            <span class="stat-value up">+12.5%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">季度目标</span>
+                            <span class="stat-value">85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 用户分布卡片 -->
+            <div class="card" data-card="user-distribution">
+                <div class="card-header">
+                    <h3>👥 用户分布</h3>
+                    <span class="card-badge">区域分析</span>
+                </div>
+                <div class="card-content">
+                    <canvas id="userChart" width="400" height="300"></canvas>
+                </div>
+                <div class="card-footer">
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">总用户数</span>
+                            <span class="stat-value">12,458</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">活跃用户</span>
+                            <span class="stat-value">8,942</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据详情面板 -->
+        <div class="data-panel">
+            <div class="panel-header">
+                <h3>数据详情</h3>
+                <button class="close-panel">×</button>
+            </div>
+            <div class="panel-content">
+                <div id="data-details">
+                    <p>鼠标悬停在图表上查看详细数据</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 悬浮装饰元素 -->
+    <div class="floating-elements">
+        <div class="floating-element element-1"></div>
+        <div class="floating-element element-2"></div>
+        <div class="floating-element element-3"></div>
+        <div class="floating-element element-4"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
